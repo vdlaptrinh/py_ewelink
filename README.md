@@ -21,23 +21,18 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # 4. Cài thư viện
-pip install aiohttp
+pip install aiohttp python-telegram-bot
 ```
 
 ## Cấu hình
 
-Tạo file `config.py` từ template:
-
-```bash
-cp config.example.py config.py
-```
-
-Mở `config.py` và điền thông tin tài khoản eWeLink của bạn:
+Mở file `config.py` và điền thông tin tài khoản eWeLink của bạn:
 
 ```python
 USERNAME = "email_cua_ban@email.com"
 PASSWORD = "mat_khau_cua_ban"
-COUNTRY_CODE = "+84"   # Việt Nam
+COUNTRY_CODE = "+84"           # Mã quốc gia
+TELEGRAM_BOT_TOKEN = "..."     # Token từ @BotFather (bỏ trống nếu ko dùng Telegram)
 ```
 
 Lưu ý: `COUNTRY_CODE` là mã quốc gia bạn đã đăng ký tài khoản eWeLink (VD: `+84` cho Việt Nam, `+1` cho Mỹ).
@@ -62,7 +57,20 @@ python gui.py
 
 Nhấn **"Tìm thiết bị"** → chọn thiết bị trong danh sách → nhấn **BẬT (ON)** / **TẮT (OFF)**.
 
-### 3. Script test nhanh
+### 3. Telegram Bot
+
+```bash
+source .venv/bin/activate
+python telegram_bot.py
+```
+
+Các lệnh bot:
+- `/start` - Hướng dẫn
+- `/devices` - Danh sách thiết bị (có nút bấm)
+- `/on <device_id>` - Bật thiết bị
+- `/off <device_id>` - Tắt thiết bị
+
+### 4. Script test nhanh
 
 ```bash
 source .venv/bin/activate
@@ -79,6 +87,7 @@ python test_sonoff.py
 ├── config.py            # Cấu hình tài khoản
 ├── cli.py               # Giao diện dòng lệnh
 ├── gui.py               # Giao diện đồ họa (tkinter)
+├── telegram_bot.py      # Bot điều khiển qua Telegram
 └── test_sonoff.py       # Script demo cơ bản
 ```
 
